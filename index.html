@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrifier | Sistema Avançado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section {
+            grid-column: 1 / -1;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .stat-live { color: var(--success); }
+        .stat-die { color: var(--danger); }
+        .stat-tested { color: var(--primary); }
+        .stat-proxy { color: var(--warning); }
+
+        .input-group {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .input-group textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .results-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .results-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-content {
+            padding: 1rem;
+            height: 250px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .live-card .card-header {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .die-card .card-header {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .proxy-card .card-header {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            border-top: 1px solid var(--border);
+            background: var(--light);
+        }
+
+        .loading-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-top: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .count-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1><i class="fas fa-credit-card"></i> CHECKER GG CHARGIFY</h1>
+            <p>Sistema avançado de verificação de cartões com proxy</p>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-tested"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-number" id="totalTested">0</div>
+                        <div class="stat-label">Total Testados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-live"><i class="fas fa-check"></i></div>
+                        <div class="stat-number" id="liveCount">0</div>
+                        <div class="stat-label">Cartões Live</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-die"><i class="fas fa-times"></i></div>
+                        <div class="stat-number" id="dieCount">0</div>
+                        <div class="stat-label">Cartões Reprovados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-proxy"><i class="fas fa-globe"></i></div>
+                        <div class="stat-number" id="proxyCount">0</div>
+                        <div class="stat-label">Proxies Ativos</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="lista"><i class="fas fa-list"></i> Lista de Cartões</label>
+                    <textarea id="lista" placeholder="Insira os cartões no formato: 4111111111111111|12|2025|123 (um por linha)"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="proxies"><i class="fas fa-server"></i> Lista de Proxies</label>
+                    <textarea id="proxies" placeholder="Insira os proxies no formato: ip:porta (um por linha)"></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Iniciar Verificação
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>
+                        <i class="fas fa-stop"></i> Parar
+                    </button>
+                    <button id="copyLivesBtn" class="btn btn-success">
+                        <i class="fas fa-copy"></i> Copiar Lives
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Limpar Tudo
+                    </button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="result-card live-card">
+                    <div class="card-header">
+                        <span><i class="fas fa-check-circle"></i> Cartões Aprovados</span>
+                        <span class="count-badge" id="liveBadge">0</span>
+                    </div>
+                    <pre class="card-content status-live" id="lives"></pre>
+                </div>
+
+                <div class="result-card die-card">
+                    <div class="card-header">
+                        <span><i class="fas fa-times-circle"></i> Cartões Reprovados</span>
+                        <span class="count-badge" id="dieBadge">0</span>
+                    </div>
+                    <pre class="card-content status-die" id="dies"></pre>
+                </div>
+
+                <div class="result-card proxy-card" style="grid-column: 1 / -1;">
+                    <div class="card-header">
+                        <span><i class="fas fa-exclamation-triangle"></i> Erros de Proxy</span>
+                        <span class="count-badge" id="proxyBadge">0</span>
+                    </div>
+                    <pre class="card-content status-proxy-error" id="proxyErrors"></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><i class="fas fa-shield-alt"></i> Sistema de Verificação Profissional &copy; 2025 | Desenvolvido por @TerrifierSuporte </p>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const listaEl = document.getElementById('lista');
+        const proxiesEl = document.getElementById('proxies');
+        const livesEl = document.getElementById('lives');
+        const diesEl = document.getElementById('dies');
+        const proxyErrorsEl = document.getElementById('proxyErrors');
+        const progressBar = document.getElementById('progressBar');
+        
+        // Elementos de estatísticas
+        const totalTestedEl = document.getElementById('totalTested');
+        const liveCountEl = document.getElementById('liveCount');
+        const dieCountEl = document.getElementById('dieCount');
+        const proxyCountEl = document.getElementById('proxyCount');
+        
+        // Badges
+        const liveBadge = document.getElementById('liveBadge');
+        const dieBadge = document.getElementById('dieBadge');
+        const proxyBadge = document.getElementById('proxyBadge');
+
+        // Botões
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const copyLivesBtn = document.getElementById('copyLivesBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        // Variáveis de estado
+        let running = false;
+        let cards = [];
+        let proxies = [];
+        let proxyIndex = 0;
+        let proxyUseCount = 0;
+        const proxyUseLimit = 10;
+        const delayMs = 3000;
+        
+        // Contadores
+        let totalTested = 0;
+        let liveCount = 0;
+        let dieCount = 0;
+        let proxyErrorCount = 0;
+        let totalCards = 0;
+
+        function updateStats() {
+            totalTestedEl.textContent = totalTested;
+            liveCountEl.textContent = liveCount;
+            dieCountEl.textContent = dieCount;
+            proxyCountEl.textContent = proxies.length;
+            
+            liveBadge.textContent = liveCount;
+            dieBadge.textContent = dieCount;
+            proxyBadge.textContent = proxyErrorCount;
+            
+            // Atualizar barra de progresso
+            if (totalCards > 0) {
+                const progress = (totalTested / totalCards) * 100;
+                progressBar.style.width = progress + '%';
+            }
+        }
+
+        function appendText(el, text) {
+            el.textContent += text + '\n';
+            el.scrollTop = el.scrollHeight;
+        }
+
+        function extractMessage(text) {
+            const re = /"errors"\s*:\s*"([^"]+)"/i;
+            const m = text.match(re);
+            if (m && m[1]) return m[1];
+            return text.replace(/<[^>]+>/g, '').trim();
+        }
+
+        async function testCard(card, proxy) {
+            try {
+                const url = new URL('api.php', window.location.href);
+                url.searchParams.set('lista', card);
+                if (proxy) url.searchParams.set('proxy', proxy);
+
+                const start = performance.now();
+                const res = await fetch(url.toString(), { method: 'GET' });
+                const text = await res.text();
+                const duration = ((performance.now() - start) / 1000).toFixed(2);
+                const lowerText = text.toLowerCase();
+
+                totalTested++;
+                updateStats();
+
+                // Verificar resultados
+                if (lowerText.includes('approved') || lowerText.includes('cvv2 declined')) {
+                    liveCount++;
+                    appendText(livesEl, `✅ LIVE = ${card} ➔ ${extractMessage(text)} ➔ (${duration}s)`);
+                    updateStats();
+                    return 'live';
+                }
+
+                if (lowerText.includes('your card was declined') && lowerText.includes('"token":null')) {
+                    liveCount++;
+                    appendText(livesEl, `✅ LIVE = ${card} ➔ Your card was declined ➔ (${duration}s)`);
+                    updateStats();
+                    return 'live';
+                }
+
+                if (lowerText.includes('proxy') || lowerText.includes('failed to connect') || lowerText.includes('could not')) {
+                    proxyErrorCount++;
+                    appendText(proxyErrorsEl, `⚠️ Proxy ${proxy} erro: ${text.trim()}`);
+                    updateStats();
+                    return 'proxy_error';
+                }
+
+                if (lowerText.includes('must be a valid credit card number') ||
+                    lowerText.includes('reprovada') || 
+                    lowerText.includes('declined')) {
+                    dieCount++;
+                    appendText(diesEl, `❌ DIE = ${card} ➔ ${extractMessage(text)} ➔ (${duration}s)`);
+                    updateStats();
+                    return 'die';
+                }
+
+                dieCount++;
+                appendText(diesEl, `❌ DIE = ${card} ➔ ${extractMessage(text)} ➔ (${duration}s)`);
+                updateStats();
+                return 'die';
+
+            } catch (e) {
+                proxyErrorCount++;
+                appendText(proxyErrorsEl, `⚠️ Erro inesperado com proxy ${proxy}: ${e.message}`);
+                updateStats();
+                return 'proxy_error';
+            }
+        }
+
+        async function runChecker() {
+            running = true;
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            startBtn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Verificando...';
+
+            while (running && cards.length > 0) {
+                if (proxyUseCount >= proxyUseLimit) {
+                    proxyIndex++;
+                    proxyUseCount = 0;
+                    if (proxyIndex >= proxies.length) proxyIndex = 0;
+                }
+                const currentProxy = proxies.length > 0 ? proxies[proxyIndex] : null;
+                const card = cards.shift();
+                proxyUseCount++;
+
+                await testCard(card, currentProxy);
+                await new Promise(r => setTimeout(r, delayMs));
+            }
+
+            running = false;
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Iniciar Verificação';
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', () => {
+            if (running) return;
+            
+            cards = listaEl.value.trim().split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            proxies = proxiesEl.value.trim().split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            
+            totalCards = cards.length;
+            proxyIndex = 0;
+            proxyUseCount = 0;
+            totalTested = 0;
+            liveCount = 0;
+            dieCount = 0;
+            proxyErrorCount = 0;
+
+            livesEl.textContent = '';
+            diesEl.textContent = '';
+            proxyErrorsEl.textContent = '';
+            progressBar.style.width = '0%';
+            
+            updateStats();
+
+            if (cards.length === 0) {
+                alert('Por favor, insira pelo menos um cartão para verificar.');
+                return;
+            }
+
+            runChecker();
+        });
+
+        stopBtn.addEventListener('click', () => {
+            running = false;
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Iniciar Verificação';
+        });
+
+        copyLivesBtn.addEventListener('click', () => {
+            if (livesEl.textContent.trim() === '') {
+                alert('Não há cartões aprovados para copiar.');
+                return;
+            }
+            navigator.clipboard.writeText(livesEl.textContent.trim()).then(() => {
+                alert('Cartões aprovados copiados para a área de transferência!');
+            });
+        });
+
+        clearBtn.addEventListener('click', () => {
+            listaEl.value = '';
+            proxiesEl.value = '';
+            livesEl.textContent = '';
+            diesEl.textContent = '';
+            proxyErrorsEl.textContent = '';
+            progressBar.style.width = '0%';
+            
+            totalTested = 0;
+            liveCount = 0;
+            dieCount = 0;
+            proxyErrorCount = 0;
+            updateStats();
+        });
+    </script>
+</body>
+</html>
+
